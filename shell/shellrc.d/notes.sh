@@ -25,6 +25,11 @@ function notes-ffmpeg {
 }
 
 
+function notes-input {
+    echo /usr/share/X11/locale/en_US.UTF-8/Compose
+}
+
+
 function notes-wifi {
     echo "* wifi-qr"
     echo nmcli dev wifi show-password
