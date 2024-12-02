@@ -5,6 +5,12 @@
 # nifty thing cheatsheet
 
 
+function notes-bootable {
+    echo https://wiki.archlinux.org/title/USB_flash_installation_medium
+    echo dd status=progress bs=4M conv=fsync oflag=direct if=archlinux-2024.12.01-x86_64.iso of=/dev/sda
+}
+
+
 function notes-ffmpeg {
     echo "* probe file"
     echo ffprobe video.webm
