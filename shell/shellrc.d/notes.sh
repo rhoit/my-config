@@ -41,3 +41,11 @@ function notes-wifi {
     echo nmcli dev wifi show-password
     echo qrencode -t ANSI "WIFI:S:SSID;T:{WPA|WEP};P:PASSWORD;;"
 }
+
+
+function notes-x2x {
+    echo "echo 'X11Forwarding yes' > /etc/ssh/ssh_config.d/X11Forward "
+    echo " west north east"
+    echo "    ←   ↑   →   "
+    echo "ssh [username]@[hostname] -Y x2x -to :0 -east"
+}
