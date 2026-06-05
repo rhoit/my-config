@@ -36,6 +36,12 @@ function notes-input {
 }
 
 
+function notes-ssh {
+    echo "ssh -ND <port> <host>  # create SOCK5 tunnel on localhost:<port>"
+    echo "ssh -N -L [local-port]:localhost:[remote-port] fqdn.com  # reverse tunnel"
+}
+
+
 function notes-wifi {
     echo "* wifi-qr"
     echo nmcli dev wifi show-password
