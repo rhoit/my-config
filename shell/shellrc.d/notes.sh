@@ -36,6 +36,12 @@ function notes-input {
 }
 
 
+function notes-pacman {
+    echo "pacman --sync|-S --clean|-c --clean|-c  # clean cache"
+    echo "pacman --query|-Q --foreign|-m  # helpful to find aur packages"
+}
+
+
 function notes-ssh {
     echo "ssh -ND <port> <host>  # create SOCK5 tunnel on localhost:<port>"
     echo "ssh -N -L [local-port]:localhost:[remote-port] fqdn.com  # reverse tunnel"
