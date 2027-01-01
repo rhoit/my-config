@@ -42,6 +42,27 @@ function notes-pacman {
 }
 
 
+function notes-qemu {
+    echo "* qemu-img"
+    echo qemu-img create --format raw disk.img 5G
+    echo mkfs.ext4 disk.img " # quick data drive (no partition / no losetup)"
+    echo
+
+    echo "** partition & format"
+    echo sudo losetup --find --partscan --show disk.img " # attach loop device"
+    echo sudo parted --script /dev/loop0 mklabel gpt
+    echo sudo parted --script /dev/loop0 mkpart primary 0% 100%
+    echo sudo mkfs.ext4 /dev/loop0p1
+    echo sudo losetup --detach /dev/loop0 " # detach loop device"
+    echo
+
+    echo "* qemu-nbd"
+    echo sudo modprobe nbd max_part=8
+    echo sudo qemu-nbd --connect /dev/nbd0 disk.img " # add --format raw for raw .img"
+    echo sudo qemu-nbd --disconnect /dev/nbd0
+}
+
+
 function notes-ssh {
     echo "ssh -ND <port> <host>  # create SOCK5 tunnel on localhost:<port>"
     echo "ssh -N -L [local-port]:localhost:[remote-port] fqdn.com  # reverse tunnel"
