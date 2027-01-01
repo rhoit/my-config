@@ -1,0 +1,10 @@
+[Unit]
+Description=systemd service for API(core)
+Wants=nginx.target
+
+[Service]
+ExecStart=goaccess /var/log/nginx/access.log --log-format=COMBINED --real-time-html --port=8022 -o /tmp/ng.html
+Restart=always
+
+[Install]
+WantedBy=default.target
