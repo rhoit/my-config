@@ -1,0 +1,43 @@
+#+TITLE: systemd-resolved
+#+DATE: 2027 Jan 01, Friday
+
+* NETWORK
+
+  NetworkManager can use =systemd-resolved= as a DNS resolver and cache.
+  Make sure that =systemd-resolved= is properly configured and that
+  =systemd-resolved.service= is started before using it.
+
+  =systemd-resolved= is used automatically if =/etc/resolv.conf= is a
+  symlink to one of:
+
+  - =/run/systemd/resolve/stub-resolv.conf=
+  - =/run/systemd/resolve/resolv.conf=
+  - =/usr/lib/systemd/resolv.conf=
+
+  You can enable it explicitly by setting ~main.dns=systemd-resolved~ in
+  a configuration file under =/etc/NetworkManager/conf.d/= (e.g.
+  =/etc/NetworkManager/conf.d/dns.conf=):
+
+  #+BEGIN_SRC conf
+    [main]
+    dns=systemd-resolved
+  #+END_SRC
+
+** DHCP Lease and DNS Info
+
+   - =/var/lib/NetworkManager=
+   - =/var/lib/misc/dnsmasq.leases=
+
+** Renew DHCP Lease
+
+   Starting from systemd version [[https://github.com/systemd/systemd/blob/205013c8002aacd142264e9b4560e86b0ba05830/NEWS#L2233][v244 ]], you can renew a DHCP lease in
+   =systemd-networkd= with:
+
+   #+HEADER: :results output :eval no
+   #+BEGIN_SRC sh :exports both
+     networkctl renew DEVICES...
+   #+END_SRC
+
+** reference
+
+   - [[https://askubuntu.com/questions/1039056/find-dhcp-lease-dns-info-in-18-04-lts][Find DHCP lease and DNS info (Ask Ubuntu)]]
