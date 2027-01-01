@@ -36,6 +36,13 @@ function notes-input {
 }
 
 
+function notes-ntfs {
+    echo '* mount failure ($MFTMirr does not match $MFT)'
+    echo sudo ntfsfix /dev/sdX1 " # basic repair (then mount normally)"
+    echo sudo mount --types ntfs3 --options ro,force /dev/sdX1 /mnt " # read-only recovery bypass"
+}
+
+
 function notes-pacman {
     echo "pacman --sync|-S --clean|-c --clean|-c  # clean cache"
     echo "pacman --query|-Q --foreign|-m  # helpful to find aur packages"
